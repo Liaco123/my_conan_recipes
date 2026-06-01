@@ -1,0 +1,11 @@
+# Conan Recipe Repository Ignore List
+flexiv_rdk_recipe/
+build/
+.deps/
+.vscode/
+*.log
+*.obj
+*.exe
+*.dll
+*.lib
+*.a

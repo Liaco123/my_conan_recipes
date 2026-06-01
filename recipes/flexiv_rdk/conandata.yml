@@ -1,0 +1,4 @@
+sources:
+  "2.0.0":
+    url: "https://github.com/flexivrobotics/flexiv_rdk.git"
+    commit: "dca9a15c8b543c9d8e46faa7a19e00276a9e99b5"
