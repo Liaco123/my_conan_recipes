@@ -62,7 +62,8 @@ class FlexivRdkConan(ConanFile):
 
         # 2. Download the precompiled binary directly from GitHub releases bypassing SSL errors
         if rdk_lib:
-            url = f"https://github.com/flexivrobotics/flexiv_rdk/releases/download/v2.0/{rdk_lib}"
+            tag = self.conan_data["sources"][self.version].get("tag", f"v{self.version}")
+            url = f"https://github.com/flexivrobotics/flexiv_rdk/releases/download/{tag}/{rdk_lib}"
             # Download directly to the build folder (equivalent to CMAKE_CURRENT_BINARY_DIR)
             lib_path = os.path.join(self.build_folder, rdk_lib)
             self.output.info(f"Downloading precompiled binary: {url} -> {lib_path}")

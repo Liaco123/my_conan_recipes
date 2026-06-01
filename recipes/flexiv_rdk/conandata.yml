@@ -2,3 +2,8 @@ sources:
   "2.0.0":
     url: "https://github.com/flexivrobotics/flexiv_rdk.git"
     commit: "dca9a15c8b543c9d8e46faa7a19e00276a9e99b5"
+    tag: "v2.0"
+  "1.9.0":
+    url: "https://github.com/flexivrobotics/flexiv_rdk.git"
+    commit: "57f6323d416f016d287a15347336b92ee4428973"
+    tag: "v1.9"
