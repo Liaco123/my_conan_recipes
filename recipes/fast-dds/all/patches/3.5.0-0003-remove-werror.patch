@@ -1,0 +1,8 @@
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -177,3 +177,3 @@
+ if (${SANITIZER_THREAD} EQUAL -1)
+     message(STATUS "Setting warnings as errors...")
+-    set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
++    # set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
+ endif()
