@@ -44,15 +44,9 @@ class FlexivRdkConan(ConanFile):
         deps.generate()
 
     def source(self):
-        # Check if local repository exists to bypass network cloning issues
-        local_path = "C:/Users/ke.li/Documents/flexiv_rdk"
+        # Clone the repository and checkout the version mapped commit from conandata.yml
         git = Git(self)
-        if os.path.exists(local_path):
-            self.output.info(f"Cloning from local repository: {local_path}")
-            git.clone(url=local_path, target=".")
-        else:
-            self.output.info(f"Cloning from remote repository: {self.conan_data['sources'][self.version]['url']}")
-            git.clone(url=self.conan_data["sources"][self.version]["url"], target=".")
+        git.clone(url=self.conan_data["sources"][self.version]["url"], target=".")
         git.checkout(commit=self.conan_data["sources"][self.version]["commit"])
 
     def build(self):
