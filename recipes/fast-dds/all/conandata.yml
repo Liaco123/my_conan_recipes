@@ -11,6 +11,10 @@ sources:
   "2.14.3":
     url: "https://github.com/eProsima/Fast-DDS/archive/refs/tags/v2.14.3.tar.gz"
     sha256: "292e4170e4689d878eb5ddd38661134a704a1541402a4f564353190e4aadd23d"
+  "2.6.10":
+    url: "https://github.com/eProsima/Fast-DDS/archive/refs/tags/v2.6.10.tar.gz"
+    sha256: "39373512c00094355b51a9884be8d36f308c09d031db8e113bf4acef1c875695"
+
 patches:
   "3.5.0":
     - patch_file: "patches/3.2.1-0002-fix-tool-paths.patch"

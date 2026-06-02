@@ -1,0 +1,11 @@
+sources:
+  "2.3.5":
+    url: "https://github.com/eProsima/Fast-CDR/archive/v2.3.5.tar.gz"
+    sha256: "e0af6cde06c4a43d90fa905c6d15721435520a26f0ba168ed13dfda45d164001"
+  "2.3.0":
+    url: "https://github.com/eProsima/Fast-CDR/archive/v2.3.0.tar.gz"
+    sha256: "d85ee9e24e105581b49de3e2b6b2585335a8dc98c4cabd288232fffc4b9b6a24"
+  "1.0.28":
+    url: "https://github.com/eProsima/Fast-CDR/archive/refs/tags/v1.0.28.tar.gz"
+    sha256: "9560378c7c3e27533dec7ff35707e7887a9a276dc6b04aed9b28aa313a67c5aa"
+

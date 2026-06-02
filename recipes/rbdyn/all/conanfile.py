@@ -5,7 +5,6 @@ import os
 
 class RBDynConan(ConanFile):
     name = "rbdyn"
-    version = "1.9.3"
     settings = "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False], "fPIC": [True, False]}
     default_options = {"shared": False, "fPIC": True}
@@ -16,8 +15,14 @@ class RBDynConan(ConanFile):
 
     def requirements(self):
         self.requires("eigen/3.4.0", transitive_headers=True)
-        self.requires("spacevecalg/1.2.8", transitive_headers=True, transitive_libs=True)
-        self.requires("tinyxml2/9.0.0")
+        if self.version == "1.9.0":
+            self.requires("spacevecalg/1.2.4", transitive_headers=True, transitive_libs=True)
+        else:
+            self.requires("spacevecalg/1.2.8", transitive_headers=True, transitive_libs=True)
+        if self.version == "1.9.0":
+            self.requires("tinyxml2/9.0.0")
+        else:
+            self.requires("tinyxml2/10.0.0")
         self.requires("yaml-cpp/0.7.0")
         self.requires("boost/1.83.0", transitive_headers=True, transitive_libs=True)
 
@@ -30,6 +35,7 @@ class RBDynConan(ConanFile):
         tc.variables["Boost_USE_STATIC_LIBS"] = "OFF"
         tc.variables["CXX_DISABLE_WERROR"] = "ON"
         tc.variables["BUILD_TESTING"] = "OFF"
+        tc.cache_variables["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
         tc.generate()
         deps = CMakeDeps(self)
         deps.generate()

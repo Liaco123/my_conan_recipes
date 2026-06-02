@@ -50,9 +50,15 @@ class FastDDSConan(ConanFile):
         cmake_layout(self, src_folder="src")
 
     def requirements(self):
-        self.requires("tinyxml2/10.0.0")
+        if Version(self.version) < "3.0.0":
+            self.requires("tinyxml2/9.0.0")
+        else:
+            self.requires("tinyxml2/10.0.0")
         self.requires("asio/1.29.0")  # This is now a package_type = header
-        self.requires("fast-cdr/2.3.0", transitive_headers=True, transitive_libs=True)
+        if Version(self.version) < "3.0.0":
+            self.requires("fast-cdr/1.0.28", transitive_headers=True, transitive_libs=True)
+        else:
+            self.requires("fast-cdr/2.3.5", transitive_headers=True, transitive_libs=True)
         self.requires("foonathan-memory/0.7.3")
         if self.options.with_ssl:
             self.requires("openssl/[>=1.1 <4]")
@@ -115,8 +121,11 @@ class FastDDSConan(ConanFile):
         rm(self, "*.pdb", os.path.join(self.package_folder, "bin"))
 
     def package_info(self):
-        self.cpp_info.set_property("cmake_file_name", "fastdds")
-        self.cpp_info.set_property("cmake_file_name_aliases", ["fastrtps"])
+        if Version(self.version) < "3.0.0":
+            self.cpp_info.set_property("cmake_file_name", "fastrtps")
+        else:
+            self.cpp_info.set_property("cmake_file_name", "fastdds")
+            self.cpp_info.set_property("cmake_file_name_aliases", ["fastrtps"])
 
         if Version(self.version) < "3.0.0":
             # component fastrtps

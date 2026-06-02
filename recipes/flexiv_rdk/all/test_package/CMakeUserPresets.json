@@ -6,6 +6,7 @@
     "include": [
         "build/msvc-195-x86_64-23-release/generators/CMakePresets.json",
         "build/msvc-195-x86_64-14-release/generators/CMakePresets.json",
-        "build/msvc-195-x86_64-20-release/generators/CMakePresets.json"
+        "build/msvc-195-x86_64-20-release/generators/CMakePresets.json",
+        "build/msvc-195-x86_64-17-release/generators/CMakePresets.json"
     ]
 }

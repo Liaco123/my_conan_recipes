@@ -21,9 +21,18 @@ class FlexivRdkConan(ConanFile):
         # transitive_headers=True is essential because flexiv_rdk headers include dependency headers.
         self.requires("eigen/3.4.0", transitive_headers=True)
         self.requires("spdlog/1.9.2", transitive_headers=True)
-        self.requires("fast-cdr/2.3.5", transitive_headers=True)
-        self.requires("fast-dds/3.5.0", transitive_headers=True, transitive_libs=True)
-        self.requires("rbdyn/1.9.3", transitive_headers=True, transitive_libs=True)
+        if self.version in ["1.9.0", "1.9.1"]:
+            self.requires("fast-cdr/1.0.28", transitive_headers=True)
+            self.requires("fast-dds/2.6.10", transitive_headers=True, transitive_libs=True)
+            self.requires("rbdyn/1.9.0", transitive_headers=True, transitive_libs=True)
+        else:
+            self.requires("fast-cdr/2.3.5", transitive_headers=True)
+            self.requires("fast-dds/3.5.0", transitive_headers=True, transitive_libs=True)
+            self.requires("rbdyn/1.9.3", transitive_headers=True, transitive_libs=True)
+
+    def validate(self):
+        from conan.tools.build import check_min_cppstd
+        check_min_cppstd(self, 17)
 
     def layout(self):
         cmake_layout(self)
@@ -35,9 +44,15 @@ class FlexivRdkConan(ConanFile):
         deps.generate()
 
     def source(self):
-        # Clone the repository and checkout the version mapped commit from conandata.yml
+        # Check if local repository exists to bypass network cloning issues
+        local_path = "C:/Users/ke.li/Documents/flexiv_rdk"
         git = Git(self)
-        git.clone(url=self.conan_data["sources"][self.version]["url"], target=".")
+        if os.path.exists(local_path):
+            self.output.info(f"Cloning from local repository: {local_path}")
+            git.clone(url=local_path, target=".")
+        else:
+            self.output.info(f"Cloning from remote repository: {self.conan_data['sources'][self.version]['url']}")
+            git.clone(url=self.conan_data["sources"][self.version]["url"], target=".")
         git.checkout(commit=self.conan_data["sources"][self.version]["commit"])
 
     def build(self):

@@ -7,3 +7,6 @@ versions:
     folder: all
   "2.14.3":
     folder: all
+  "2.6.10":
+    folder: all
+

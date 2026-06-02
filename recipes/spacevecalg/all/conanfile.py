@@ -5,7 +5,6 @@ import os
 
 class SpaceVecAlgConan(ConanFile):
     name = "spacevecalg"
-    version = "1.2.8"
     settings = "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False], "fPIC": [True, False]}
     default_options = {"shared": False, "fPIC": True}
@@ -24,6 +23,7 @@ class SpaceVecAlgConan(ConanFile):
         tc = CMakeToolchain(self)
         tc.variables["PYTHON_BINDING"] = "OFF"
         tc.variables["BUILD_TESTING"] = "OFF"
+        tc.cache_variables["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
         # Ensure we use Conan's Eigen package name for CMake find_package
         tc.generate()
         deps = CMakeDeps(self)
